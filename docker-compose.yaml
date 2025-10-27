@@ -1,0 +1,78 @@
+version: "3.8"
+
+networks:
+  app-network:
+    driver: bridge
+
+#basic infra services required to start the application
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: redis_container
+    ports:
+      - "6379:6379"
+    networks:
+      - app-network
+    volumes:
+      - redis_data:/data
+
+  aiservice:
+      build: 
+        context: ./aiService
+        dockerfile: dockerfile
+      container_name: aiservice_container
+      depends_on:
+      - redis
+      networks:
+        - app-network
+      env_file:
+        - .env.aiService
+
+  aggservice:
+      build:
+        context: ./aggregatorService
+        dockerfile: dockerfile
+      container_name: aggservice_container
+      depends_on:
+      - redis
+      networks:
+      - app-network
+      ports:
+      - "4000:4000"
+      env_file:
+      - .env.aggservice
+
+  userservice:
+      build:
+        context: ./userService
+        dockerfile: dockerfile
+      container_name: userservice_container
+      depends_on:
+      - redis
+      networks:
+      - app-network
+      ports:
+      - "4002:4002"
+      env_file:
+      - .env.userservice
+
+  recomservice:
+      build:
+        context: ./recomService
+        dockerfile: dockerfile
+      container_name: recomservice_container
+      depends_on:
+      - redis
+      networks:
+      - app-network
+      ports:
+      - "4001:4001"
+      env_file:
+      - .env.recomservice
+
+volumes:
+  redis_data:
+      
+
+  
+  

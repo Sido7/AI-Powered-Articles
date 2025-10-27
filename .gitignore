@@ -1,0 +1,82 @@
+./aggregatorService/dist
+./aggregatorService/node_modules
+./aggregatorService/.env
+./aiService/dist
+./aiService/node_modules
+./aiService/.env
+./userService/dist
+./userService/node_modules
+./userService/.env
+./recomService/dist
+./recomService/node_modules
+./recomService/.env
+
+# ----------------------------------------------------
+# 1. Dependency and Build Artifacts (Node.js & TypeScript)
+# ----------------------------------------------------
+
+# Node dependencies for all services
+node_modules
+**/node_modules
+
+# Compiled TypeScript output (JavaScript files)
+dist
+**/dist
+/out
+/build
+/lib
+
+# npm-debug logs
+npm-debug.log*
+.npm
+.eslintcache
+
+# ----------------------------------------------------
+# 2. Environment and Security Files (CRITICAL)
+# ----------------------------------------------------
+
+# Environment variables (MUST NOT BE COMMITTED)
+.env
+.env.*
+!.env.example # Allow an example file, but not the secrets
+*.local
+
+# Key/Secret files
+*.pem
+*.key
+
+# ----------------------------------------------------
+# 3. Docker and Deployment Files
+# ----------------------------------------------------
+
+# Docker Compose ignores local builds/volumes
+docker-compose.override.yml
+# Docker volumes data (volumes defined in docker-compose.yml)
+volumes/
+mongo_data/
+mysql_data/
+redis_data/
+
+# Cache directories used during docker builds (e.g., in /app)
+.dockerignore
+.docker/
+
+# ----------------------------------------------------
+# 4. IDE and OS Files
+# ----------------------------------------------------
+
+# VS Code
+.vscode
+# Intellij/Webstorm
+.idea
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# ----------------------------------------------------
+# 5. Testing and Coverage
+# ----------------------------------------------------
+/coverage
+/.nyc_output
+/test/output
